@@ -1,3 +1,5 @@
+import os
+
 from django.conf import settings
 from django.db import models
 
@@ -16,7 +18,7 @@ class Lesson(models.Model):
         related_name='lessons',
         limit_choices_to={'role': 'teacher'},
     )
-    datetime = models.DateTimeField('Дата и время')
+    scheduled_at = models.DateTimeField('Дата и время')
     duration = models.PositiveIntegerField('Длительность (мин.)')
     cost = models.DecimalField('Стоимость', max_digits=10, decimal_places=2)
     comment = models.TextField('Комментарий', blank=True)
@@ -25,10 +27,10 @@ class Lesson(models.Model):
     class Meta:
         verbose_name = 'Урок'
         verbose_name_plural = 'Уроки'
-        ordering = ['-datetime']
+        ordering = ['-scheduled_at']
 
     def __str__(self):
-        return f'{self.group} — {self.datetime:%d.%m.%Y %H:%M}'
+        return f'{self.group} — {self.scheduled_at:%d.%m.%Y %H:%M}'
 
 
 class LessonFile(models.Model):
@@ -45,7 +47,7 @@ class LessonFile(models.Model):
         verbose_name_plural = 'Файлы урока'
 
     def __str__(self):
-        return self.file.name
+        return os.path.basename(self.file.name)
 
 
 class VideoLesson(models.Model):
@@ -63,4 +65,5 @@ class VideoLesson(models.Model):
         verbose_name_plural = 'Видеоуроки'
 
     def __str__(self):
-        return self.description[:50]
+        text = self.description[:50]
+        return f'{text}…' if len(self.description) > 50 else text

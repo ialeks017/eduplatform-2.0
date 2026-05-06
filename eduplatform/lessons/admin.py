@@ -10,7 +10,7 @@ class LessonFileInline(admin.TabularInline):
 
 @admin.register(Lesson)
 class LessonAdmin(admin.ModelAdmin):
-    list_display = ('__str__', 'group', 'teacher', 'datetime', 'duration', 'cost')
+    list_display = ('__str__', 'group', 'teacher', 'scheduled_at', 'duration', 'cost')
     list_filter = ('group', 'teacher')
     search_fields = ('comment', 'homework')
     inlines = [LessonFileInline]

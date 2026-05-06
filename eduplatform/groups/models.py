@@ -51,7 +51,6 @@ class Schedule(models.Model):
         'Период',
         max_length=20,
         choices=Period.choices,
-        null=True,
         blank=True,
     )
 
@@ -60,4 +59,6 @@ class Schedule(models.Model):
         verbose_name_plural = 'Расписания'
 
     def __str__(self):
-        return f'Расписание {self.group} ({self.get_period_display()})'
+        group = self.group or '—'
+        period = self.get_period_display() or '—'
+        return f'Расписание {group} ({period})'
